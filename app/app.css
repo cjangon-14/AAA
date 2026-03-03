@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "./styles/satoshi.css";
+@import "./styles/bitcrusher.css";
+@import "./styles/goteam.css";
+
+@import url(https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800);
+
+
+
+@theme {
+  --color-sky-light: #c3eff2;
+  --color-sky-main: #04afbd;
+  --color-sky-dark: #038c99;
+  --color-sky-darker: #026a75;
+  --color-accent-yellow: #FFB52B;
+  --color-accent-orange: #ffb42a;
+  --color-accent-gold: #e09a0a;
+  --color-navy-dark: #003154;
+  --color-navy-main: #06AEBD;
+  --color-navy-light: #0a8a98;
+  --color-cloud-white: #f0fcfd;
+  --color-cloud-light: #ccf0f3;
+  --color-primary: #047c88;
+  --color-secondary: #065a64;
+  --color-regular: #455873;
+  --font-satoshi: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-bitcrusher: "Bitcrusher", ui-sans-serif, system-ui, sans-serif;
+  --font-goteam: "Goteam", ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --animate-cloud-rise: cloud-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+/* yellow- FFB52B blue-06AEBD, 003154  455873*/
+
+@keyframes cloud-rise {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloud-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+@layer utilities {
+  .cloud-animated {
+    animation:
+      cloud-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+      cloud-float 6s ease-in-out 1.5s infinite;
+  }
+}
+
+html,
+body {
+  @apply bg-cloud-white min-h-screen overflow-x-hidden;
+}
+
+@layer utilities {
+  .card-hover-lift {
+    @apply transition-transform duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1;
+  }
+}
+
+/* Custom utilities */
+
+.hero-bg {
+  @apply relative overflow-hidden min-h-screen bg-gradient-to-b
+  from-[#caf7ff] from-0%
+  via-[#6ED8F5] via-40%
+  to-[#0086d7] to-88%;
+}
+
+.hero-bg::before {
+  content: "";
+  /* @apply absolute inset-0 pointer-events-none bg-cloud-white/40 blur-lg; */
+}
+
+.logo-container {
+  @apply relative;
+}
+
+.btn-primary {
+  @apply px-3 py-3 rounded-lg bg-navy-main text-white font-semibold hover:bg-navy-dark transition-colors duration-200 hover:shadow-lg;
+  z-index: 50;
+}
+
+.btn-secondary {
+  @apply px-3 py-3 rounded-lg bg-accent-orange text-white font-semibold shadow-md hover:bg-accent-gold transition-colors duration-200 hover:shadow-lg;
+  z-index: 50;
+}
+
+.btn-outline {
+  @apply px-8 py-3 rounded-lg border border-neutral-300 text-slate-700 font-semibold hover:bg-slate-700 hover:text-white transition-colors duration-200 hover:cursor-pointer;
+}
+
+.section-title {
+  @apply font-bitcrusher text-4xl font-bold text-[#FFB52B] mb-6 sm:text-5xl md:text-6xl lg:text-7xl uppercase relative inline-block;
+}
+
+.section-subtitle {
+  @apply text-lg text-navy-main max-w-2xl mx-auto mb-12;
+}
+
+.card-base {
+  @apply flex flex-col pt-0 pr-0 pb-6.5 pl-0 w-full bg-white shadow-[0px_28px_32px_rgba(0,0,0,0.05)] rounded-[20px];
+}
+
+.grid-cards {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.grid-values {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+}
+
+.bobs-bg {
+  @apply py-16 md:py-24 px-4 md:px-8 bg-linear-to-b from-white from-0% to-[#D2E5FF] to-100%;
+}
+
+.container-max {
+  @apply max-w-3/4 mx-auto px-4 mt-50 sm:px-6 lg:px-8;
+}
+
+.container-fun {
+  @apply max-w-3/4 mx-auto px-4 mt-10 mb-20 sm:px-6 lg:px-8;
+}
+
+
+.container-max2 {
+  @apply max-w-10/12 mx-auto ml-80 px-4 sm:px-6 lg:px-8;
+}
+
+.container-core {
+  @apply max-w-3/4 mx-auto px-4 mt-10  sm:px-6 lg:px-8;
+}
+
+.container-wbs {
+  @apply max-w-3/4 mx-auto px-4 mt-10  sm:px-6 lg:px-8;
+}
+/* .text-gradient {
+  @apply bg-gradient-to-r text-transparent bg-clip-text;
+  background-image: linear-gradient(
+    to right,
+    var(--color-sky-dark),
+    var(--color-accent-orange)
+  );
+} */
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.underline-accent::after {
+  content: "";
+  @apply absolute bottom-0 left-0 h-1 bg-accent-orange rounded-full;
+  width: 60%;
+}
+
+.price-tag {
+  @apply text-lg text-navy-dark font-goteam;
+}
+
+.badge-featured {
+  @apply inline-block px-4 py-1 bg-accent-gold text-navy-dark rounded-full text-sm font-semibold;
+}
+
+/* Best of Blue Sky */
+
+/* Gradient border with transparent background */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3rem;
+  padding: 4px;
+  background: linear-gradient(to right, #c78814 0%, #ffd993 32%, #ffb01d 72%, #d08800 99%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
